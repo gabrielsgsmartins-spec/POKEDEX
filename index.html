@@ -1,59 +1,80 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>PokéCards TCG</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
 
-    <link rel="stylesheet" href="css/global.css">
+        h1 {
+            text-align: center;
+            color: #d84315;
+        }
+
+        #cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            border: 3px solid #e76f24;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px #0002;
+        }
+
+        .card img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+        }
+
+        .card h2 {
+            text-transform: uppercase;
+        }
+
+        .tipo {
+            display: inline-block;
+            background: #e76f24;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 3px;
+        }
+
+        @media (max-width: 700px) {
+            #cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            #cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <h1>PokéCards TCG</h1>
+    <h1>PokéCards TCG - Tipo Fogo</h1>
 
-        <p>Explore o mundo dos Pokémon!</p>
-    </header>
-
-    <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="#">Fogo</a>
-        <a href="#">Água</a>
-        <a href="#">Terra</a>
-        <a href="#">Planta</a>
-        <a href="#">Equipe</a>
-    </nav>
-
-    <main>
-
-        <section class="introducao">
-            <h2>Pokémon do tipo Fogo</h2>
-
-            <p>
-                Confira seis Pokémon do elemento Fogo
-                através da PokéAPI.
-            </p>
-        </section>
-
-        <section id="cards" class="container-cards">
-
-            <p class="loading">Carregando Pokémon...</p>
-
-        </section>
-
+    <main id="cards">
+        <p>Carregando Pokémon...</p>
     </main>
 
-    <footer class="rodape">
-        <p>PokéCards TCG - Projeto Integrador</p>
-        <p>Desenvolvido pela equipe</p>
-    </footer>
-
-    <script src="js/api.js"></script>
-
+    <script src="api.js"></script>
 </body>
-
 </html>
