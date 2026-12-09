@@ -1,90 +1,65 @@
 
-async function carregarCardsPorTipo(tipo, idContainer) {
+async function carregarCardsPorTipo(tipo) {
 
-    const container = document.getElementById(idContainer);
+    const cards = document.getElementById("cards");
+    const modelo = document.getElementById("modelo-card");
 
-    container.innerHTML = "<p>Carregando Pokémon...</p>";
+    cards.innerHTML = "Carregando Pokémon...";
 
     try {
 
-        // 1. Busca os Pokémon do tipo escolhido
-        const respostaTipo = await fetch(
-            `https://pokeapi.co/api/v2/type/${tipo}`
-        );
+        const resposta = await fetch(`https://pokeapi.co/api/v2/type/${tipo}`);
+        const dados = await resposta.json();
 
-        if (!respostaTipo.ok) {
-            throw new Error("Erro ao buscar o tipo.");
-        }
+        cards.innerHTML = "";
 
-        const dadosTipo = await respostaTipo.json();
+        for (let item of dados.pokemon.slice(0, 6)) {
 
-        // 2. Separa os seis primeiros Pokémon
-        const seisPrimeiros = dadosTipo.pokemon.slice(0, 6);
+            const respostaPokemon = await fetch(item.pokemon.url);
+            const pokemon = await respostaPokemon.json();
 
-        // 3. Busca os detalhes dos seis Pokémon simultaneamente
-        const promessas = seisPrimeiros.map(async (item) => {
+            // Copia o modelo do HTML
+            const card = modelo.content.cloneNode(true);
 
-            const resposta = await fetch(item.pokemon.url);
+            // Preenche as informações
+            card.querySelector(".nome").innerText =
+                "#" + pokemon.id + " " + pokemon.name;
 
-            if (!resposta.ok) {
-                throw new Error("Erro ao buscar Pokémon.");
+            card.querySelector(".imagem").src =
+                pokemon.sprites.other["official-artwork"].front_default;
+
+            card.querySelector(".imagem").alt = pokemon.name;
+
+            card.querySelector(".altura").innerText =
+                (pokemon.height / 10).toFixed(1);
+
+            card.querySelector(".peso").innerText =
+                (pokemon.weight / 10).toFixed(1);
+
+            card.querySelector(".hp").innerText =
+                pokemon.stats[0].base_stat;
+
+            // Adiciona os tipos
+            const tipos = card.querySelector(".tipos");
+
+            for (let tipoPokemon of pokemon.types) {
+                const span = document.createElement("span");
+
+                span.innerText = tipoPokemon.type.name;
+                span.className = "tipo";
+
+                tipos.appendChild(span);
             }
 
-            return await resposta.json();
-        });
-
-        const pokemons = await Promise.all(promessas);
-
-        // 4. Limpa a mensagem de carregamento
-        container.innerHTML = "";
-
-        // 5. Cria um card para cada Pokémon
-        pokemons.forEach(pokemon => {
-
-            const imagem = pokemon.sprites.other["official-artwork"].front_default;
-
-            const altura = (pokemon.height / 10).toFixed(1);
-            const peso = (pokemon.weight / 10).toFixed(1);
-
-            const tipos = pokemon.types.map(item => {
-                return `<span class="tipo">${item.type.name}</span>`;
-            }).join("");
-
-            const card = `
-                <article class="card">
-
-                    <h2>#${pokemon.id} ${pokemon.name}</h2>
-
-                    <img src="${imagem}" alt="${pokemon.name}">
-
-                    <div>
-                        ${tipos}
-                    </div>
-
-                    <p>Altura: ${altura} m</p>
-
-                    <p>Peso: ${peso} kg</p>
-
-                    <p>HP: ${pokemon.stats.find(
-                        item => item.stat.name === "hp"
-                    ).base_stat}</p>
-
-                </article>
-            `;
-
-            container.innerHTML += card;
-
-        });
+            // Adiciona a carta na página
+            cards.appendChild(card);
+        }
 
     } catch (erro) {
-
-        container.innerHTML = `
-            <p>Não foi possível carregar os Pokémon. Tente novamente.</p>
-        `;
-
-        console.error(erro);
+        cards.innerHTML = "Erro ao carregar os Pokémon.";
+        console.log(erro);
     }
 }
 
-// Carrega os seis primeiros Pokémon do tipo Fogo
-carregarCardsPorTipo("fire", "cards");
+// Carrega os Pokémon de fogo
+carregarCardsPorTipo("fire");
