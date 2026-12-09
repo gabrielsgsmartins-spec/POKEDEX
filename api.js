@@ -1,4 +1,3 @@
-
 async function carregarCardsPorTipo(tipo) {
 
     const cards = document.getElementById("cards");
@@ -63,3 +62,5 @@ async function carregarCardsPorTipo(tipo) {
 
 // Carrega os Pokémon de fogo
 carregarCardsPorTipo("fire");
+
+//developers
